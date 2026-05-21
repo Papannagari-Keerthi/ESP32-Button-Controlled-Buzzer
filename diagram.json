@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "author": "239X1A04D4 PAPANNAGARI KEERTHI [W]",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 19.2, "left": -52.76, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 162.6,
+      "left": 118.2,
+      "rotate": 90,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    { "type": "wokwi-gnd", "id": "gnd1", "top": 230.4, "left": 191.4, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 12, "left": 117, "attrs": { "volume": "0.1" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "gnd1:GND", "btn1:1.r", "black", [ "v0" ] ],
+    [ "bz1:1", "esp:4", "green", [ "v28.8", "h-76.8", "v38.4" ] ],
+    [ "btn1:2.l", "esp:2", "green", [ "v0" ] ],
+    [ "esp:GND.3", "bz1:2", "black", [ "h105.6" ] ]
+  ],
+  "dependencies": {}
+}
